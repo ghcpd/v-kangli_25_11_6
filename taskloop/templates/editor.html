@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <title>{{ doc.title }} - Task Loop</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="/static/js/editor.js"></script>
+  <style>
+    .conflict { background: #ffdddd; }
+  </style>
+</head>
+<body>
+  <h1>{{ doc.title }}</h1>
+  <p><a href="/">Back</a></p>
+  <div>Editors: <span id="presence">0</span></div>
+  <textarea id="editor" style="width:80%;height:300px">{{ doc.content }}</textarea>
+  <h3>History</h3>
+  <ul id="history">
+    {% for h in history %}
+      <li>{{ h.timestamp }} - {{ h.user }} - {{ h.summary or (h.content[:40] ~ '...') }}</li>
+    {% endfor %}
+  </ul>
+
+  <script>
+    const DOC_ID = "{{ doc.id }}";
+    const USER = "{{ current_user.username }}";
+  </script>
+</body>
+</html>
