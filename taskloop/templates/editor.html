@@ -1,0 +1,16 @@
+<!doctype html>
+<title>{{ doc.title }} - TaskLoop</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script>
+  window.CURRENT_USER = '{{ current_user.username if current_user else "" }}';
+  window.DOC_ID = '{{ doc.id }}';
+</script>
+<h1>{{ doc.title }}</h1>
+<p>Logged in as {{ current_user.username }}</p>
+<p>Users editing: <span id="presence">0</span></p>
+<div id="conflictInfo" style="color:darkred;display:none">Conflict at lines: <span id="conflictLines"></span></div>
+<button id="historyBtn">Show history</button>
+<ul id="historyList"></ul>
+<textarea id="editor" rows="20" cols="80">{{ doc.content }}</textarea>
+<script src="/static/editor.js"></script>

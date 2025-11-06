@@ -1,0 +1,3 @@
+body{font-family: Arial, sans-serif; padding: 20px}
+textarea{font-family: monospace;}
+textarea.conflictHighlight{box-shadow: 0 0 6px rgba(255,0,0,0.7); border:1px solid red; background:#fff6f6}
