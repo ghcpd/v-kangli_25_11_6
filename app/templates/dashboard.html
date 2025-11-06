@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>My Documents</h2>
+    
+    <button id="createDocBtn" class="btn btn-primary" onclick="openCreateModal()">+ Create New Document</button>
+    
+    <div class="documents-grid">
+        {% if documents %}
+            {% for doc in documents %}
+                <div class="document-card">
+                    <h3><a href="{{ url_for('editor.editor', slug=doc.slug) }}">{{ doc.title }}</a></h3>
+                    <p class="doc-meta">Created: {{ doc.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                    <p class="doc-preview">{{ doc.content[:100] if doc.content else '(empty)' }}...</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No documents yet. Create one to get started!</p>
+        {% endif %}
+    </div>
+</div>
+
+<div id="createDocModal" class="modal hidden" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeCreateModal()" style="cursor: pointer;">×</span>
+        <h2>Create New Document</h2>
+        <input type="text" id="docTitle" placeholder="Document title" class="form-control" value="Untitled Document">
+        <button class="btn btn-primary" onclick="submitCreateDocument()" type="button">Create</button>
+    </div>
+</div>
+
+<script>
+function openCreateModal() {
+    console.log('Opening modal');
+    const modal = document.getElementById('createDocModal');
+    modal.style.display = 'block';
+    modal.classList.remove('hidden');
+}
+
+function closeCreateModal() {
+    console.log('Closing modal');
+    const modal = document.getElementById('createDocModal');
+    modal.style.display = 'none';
+    modal.classList.add('hidden');
+}
+
+function submitCreateDocument() {
+    console.log('Submitting document creation');
+    const title = document.getElementById('docTitle').value;
+    console.log('Title:', title);
+    
+    fetch('/document/create', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title})
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Response:', data);
+        if (data.slug) {
+            window.location.href = '/document/' + data.slug;
+        } else {
+            alert('Error: ' + (data.error || 'Unable to create document'));
+        }
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        alert('Error creating document: ' + error);
+    });
+}
+
+// Close modal when clicking outside
+document.addEventListener('click', function(event) {
+    const modal = document.getElementById('createDocModal');
+    if (event.target == modal) {
+        closeCreateModal();
+    }
+});
+
+console.log('Dashboard JS initialized');
+</script>
+{% endblock %}
