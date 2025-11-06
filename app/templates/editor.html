@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="editor-page">
+    <div class="editor-header">
+        <h2>{{ document.title }}</h2>
+        <div class="editor-controls">
+            <div class="user-presence">
+                👥 <span id="userCount">1</span> user(s) editing
+            </div>
+            <button id="historyBtn" class="btn btn-secondary">📋 History</button>
+            <a href="{{ url_for('editor.dashboard') }}" class="btn btn-secondary">← Back</a>
+        </div>
+    </div>
+
+    <div class="editor-container">
+        <textarea id="editor" class="editor-textarea" placeholder="Start typing...">{{ document.content }}</textarea>
+        
+        <div id="conflictWarning" class="conflict-warning hidden">
+            ⚠️ <span id="conflictMsg"></span>
+        </div>
+    </div>
+
+    <div id="historyPanel" class="history-panel hidden">
+        <div class="history-header">
+            <h3>Version History</h3>
+            <button id="closeHistoryBtn" class="btn btn-close">✕</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+<script>
+    const docId = {{ document.id }};
+    const docSlug = '{{ document.slug }}';
+    initializeEditor(docId, docSlug);
+</script>
+{% endblock %}
