@@ -1,0 +1,14 @@
+<!doctype html>
+<title>Documents - TaskLoop</title>
+<link rel="stylesheet" href="/static/style.css">
+<h1>Documents</h1>
+<p>Logged in as {{ current_user.username }}</p>
+<form method="post">
+  <input name="title" placeholder="New doc title"><button type="submit">Create Document</button>
+</form>
+<ul>
+  {% for doc in docs %}
+    <li><a href="/docs/{{doc.id}}">{{doc.title}}</a></li>
+  {% endfor %}
+</ul>
+<a href="/logout">Logout</a>
