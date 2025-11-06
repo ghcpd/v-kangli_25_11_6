@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+pytest -q
