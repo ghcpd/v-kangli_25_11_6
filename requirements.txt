@@ -1,0 +1,7 @@
+Flask>=2.0
+flask-socketio>=5.0
+python-socketio>=5.0
+flask-login>=0.5
+eventlet>=0.33.0
+pytest>=7.0
+python-dotenv

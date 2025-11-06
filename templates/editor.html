@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Editor {{ document_id }}</title>
+    <script src="/static/app.js"></script>
+  </head>
+  <body>
+    <h1>Editing: {{ document_id }}</h1>
+    <div>Users present: <span id="presence">0</span></div>
+    <textarea id="editor" style="width:80%;height:400px;"></textarea>
+    <div>
+      <button id="save">Save Summary</button>
+      <input id="summary" placeholder="Short summary">
+    </div>
+    <h3>Version History</h3>
+    <ul id="versions"></ul>
+    <script>
+      window.__DOC_ID__ = '{{ document_id }}';
+    </script>
+  </body>
+</html>
