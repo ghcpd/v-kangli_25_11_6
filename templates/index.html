@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Task Loop - Documents</h1>
+<form method="POST" action="/document/new">
+  <input type="text" name="doc_id" placeholder="Document ID (optional)"/>
+  <button type="submit">Create New Document</button>
+</form>
+<ul>
+  {% for d in docs %}
+    <li><a href="/document/{{ d.id }}">{{ d.id }}</a> — Users: <span class="presence" data-doc-id="{{ d.id }}">{{ d.user_count }}</span></li>
+  {% else %}
+    <li>No documents yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
