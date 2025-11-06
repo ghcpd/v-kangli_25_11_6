@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editing: {{ doc_id }}</h2>
+<div id="meta">Users editing: <span id="user_count">{{ user_count }}</span></div>
+<textarea id="editor" rows="20">{{ content }}</textarea>
+<button id="save_btn">Save now</button>
+<h3>Version history</h3>
+<ul id="history"></ul>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const DOC_ID = "{{ doc_id }}";
+  const USER = "{{ current_user.id }}";
+</script>
+
+{% endblock %}
