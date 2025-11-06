@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><title>Task Loop</title></head>
+<body>
+  <h1>Documents</h1>
+  <p>Logged in as {{ current_user.username }} - <a href="/logout">Logout</a></p>
+  <ul>
+  {% for d in documents %}
+    <li><a href="/doc/{{ d.id }}">{{ d.title }}</a> - <span id="pres-{{ d.id }}">0</span> editors</li>
+  {% endfor %}
+  </ul>
+  <form method="post" action="/create_doc">
+    <input name="title" placeholder="New title">
+    <button type="submit">Create</button>
+  </form>
+</body>
+</html>
