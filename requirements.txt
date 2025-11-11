@@ -1,0 +1,9 @@
+Flask==3.0.0
+flask-socketio==5.3.5
+flask-login==0.6.3
+Werkzeug==3.0.1
+python-socketio==5.10.0
+eventlet==0.33.3
+pytest==7.4.3
+pytest-cov==4.1.0
+

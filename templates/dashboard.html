@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Task Loop{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>My Documents</h2>
+        <button id="create-doc-btn" class="btn btn-primary">Create New Document</button>
+    </div>
+    
+    <div id="documents-list" class="documents-list">
+        <p class="loading">Loading documents...</p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

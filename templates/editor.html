@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Editor - Task Loop{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+    <div class="editor-header">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        <div class="editor-info">
+            <span class="presence-indicator">
+                <span id="presence-count">1</span> user(s) editing
+            </span>
+            <button id="history-btn" class="btn btn-secondary">Version History</button>
+        </div>
+    </div>
+    
+    <div class="editor-wrapper">
+        <textarea id="editor" class="editor-textarea" placeholder="Start typing...">{{ content }}</textarea>
+    </div>
+    
+    <div id="conflict-warning" class="conflict-warning" style="display: none;">
+        ⚠️ Conflict detected! Check console for details.
+    </div>
+</div>
+
+<!-- Version History Modal -->
+<div id="history-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Version History</h3>
+            <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="versions-list" class="versions-list">
+                <p class="loading">Loading versions...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const DOCUMENT_ID = '{{ doc_id }}';
+    const USERNAME = '{{ username }}';
+</script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}
+
